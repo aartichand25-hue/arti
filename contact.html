@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Get in touch with Aaru Studio via our responsive contact form." />
+  <title>Contact | Aaru Studio</title>
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%239a0a22"/><text x="50%25" y="56%25" text-anchor="middle" font-size="32" fill="white" font-family="Arial">A</text></svg>' />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Aaru Studio Home"><span class="brand-mark">AS</span><span>Aaru Studio</span></a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Contact Us</span>
+        <h1>Let’s discuss your next website project.</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <article class="card">
+          <h2>Send a Message</h2>
+          <p>Fill in the form and we will respond quickly with next steps.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" />
+              <div class="error-text" data-error-for="name"></div>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" />
+              <div class="error-text" data-error-for="email"></div>
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us about your idea"></textarea>
+              <div class="error-text" data-error-for="message"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Submit</button>
+            <p id="formStatus" class="form-note" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Contact Details</h2>
+          <p><strong>Email:</strong> hello@aarustudio.com</p>
+          <p><strong>Phone:</strong> +1 (555) 204-1188</p>
+          <p><strong>Address:</strong> 18 Creative Lane, San Francisco, CA</p>
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Minimal office interior" />
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Aaru Studio</h3>
+        <p>Crafting thoughtful digital products with modern standards and maintainable code.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <ul class="social-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Behance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Aaru Studio. All rights reserved.</div>
+  </footer>
+
+  <button class="to-top" data-to-top aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

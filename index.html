@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Help Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="kicker">Community Safety Assistant</p>
+      <h1 data-i18n="title">Emergency Help Bot</h1>
+      <p class="intro" data-i18n="intro">Hi! Are you reporting an emergency? Choose a case type and I will guide you step by step.</p>
+      <p class="safety-note">For life-threatening emergencies, call emergency numbers first and then submit details here.</p>
+      <div class="btn-row quick-row top-quick">
+        <button id="callAmbBtn" type="button" class="danger big" aria-label="Call Ambulance">Call Ambulance</button>
+        <button id="callPoliceBtn" type="button" class="danger big" aria-label="Call Police">Call Police</button>
+        <button id="callFireBtn" type="button" class="danger big" aria-label="Call Fire">Call Fire</button>
+        <button id="sosBtn" type="button" class="warn big" aria-label="Send SOS SMS">Send SOS SMS</button>
+      </div>
+      <div class="section-jump" aria-label="Quick section links">
+        <a href="#report">Report</a>
+        <a href="#guidance">Guidance</a>
+        <a href="#contacts">Contacts</a>
+        <a href="#live-map">Map</a>
+        <a href="#history">History</a>
+      </div>
+      <div class="row lang-row">
+        <label for="languageSelect" data-i18n="languageLabel">Language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+    </header>
+
+    <section id="report" class="card flow-card">
+      <h2 data-i18n="reportTitle">1) Report Problem</h2>
+      <form id="reportForm" novalidate>
+        <div class="row">
+          <label for="emergencyType" data-i18n="typeLabel">Emergency Type</label>
+          <select id="emergencyType" required>
+            <option value="" data-i18n="selectOne">Select one</option>
+            <option value="accident">🚑 Accident</option>
+            <option value="medical">🏥 Medical Emergency</option>
+            <option value="lost">🐾 Lost Item</option>
+            <option value="fire">🔥 Fire</option>
+            <option value="safety">⚠️ Safety Issue</option>
+            <option value="missing">🔎 Missing Person / Pet</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="urgency" data-i18n="urgencyLabel">Urgency</label>
+          <select id="urgency">
+            <option value="low" data-i18n="urgencyLow">Low</option>
+            <option value="medium" selected data-i18n="urgencyMedium">Medium</option>
+            <option value="high" data-i18n="urgencyHigh">High</option>
+          </select>
+          <span id="urgencyBadge" class="urgency-badge urgency-medium">Medium</span>
+        </div>
+        <div class="row">
+          <label for="details" data-i18n="detailsLabel">Details</label>
+          <textarea id="details" rows="4" data-i18n-placeholder="detailsPlaceholder" placeholder="Describe what happened, where you are, and immediate risks..." required></textarea>
+        </div>
+        <div class="row">
+          <label for="mediaUpload" data-i18n="mediaLabel">Upload Images / Short Video</label>
+          <input id="mediaUpload" type="file" accept="image/*,video/*" multiple />
+          <div id="mediaPreview" class="media-preview"></div>
+        </div>
+        <div class="btn-row">
+          <button id="voiceBtn" type="button" data-i18n="voiceBtn" aria-label="Use Voice Input">Use Voice Input</button>
+          <button id="locBtn" type="button" data-i18n="locBtn" aria-label="Share Location">Share Location</button>
+          <button id="submitBtn" type="submit" class="primary" aria-label="Submit emergency report">Submit Report</button>
+          <button id="guideBtn" type="button" class="primary" data-i18n="guideBtn" aria-label="Get Guidance">Get Guidance</button>
+          <button id="ttsBtn" type="button" aria-label="Read guidance aloud">🔊 Read Aloud</button>
+          <button id="voiceModeBtn" type="button" aria-label="Start voice-first emergency mode">🎙 Voice Emergency Mode</button>
+          <button id="reportAlertBtn" type="button" class="danger" aria-label="Report local emergency alert">📍 Report Local Alert</button>
+          <button id="contrastBtn" type="button" aria-label="Toggle high contrast mode">High Contrast</button>
+        </div>
+      </form>
+      <p id="emergencyTimer" class="timer" aria-live="polite"></p>
+      <p id="statusText" class="status"></p>
+    </section>
+
+    <section class="grid">
+      <article id="guidance" class="card">
+        <h2 data-i18n="guidanceTitle">2) AI Guidance</h2>
+        <p id="assistantIntro" class="muted">Hi! Tell me exactly what happened and where you are so I can guide you better.</p>
+        <div id="chatWindow" class="chat-window"></div>
+        <div class="btn-row mini-controls">
+          <button id="expandAllBtn" type="button" aria-label="Expand all steps">Expand All</button>
+          <button id="collapseAllBtn" type="button" aria-label="Collapse all steps">Collapse All</button>
+        </div>
+        <div id="guidanceList" class="steps" aria-live="polite"></div>
+        <div class="rating-row">
+          <span data-i18n="rateLabel">Rate guidance:</span>
+          <div id="ratingButtons" class="rating-buttons">
+            <button type="button" data-rating="1">1</button>
+            <button type="button" data-rating="2">2</button>
+            <button type="button" data-rating="3">3</button>
+            <button type="button" data-rating="4">4</button>
+            <button type="button" data-rating="5">5</button>
+          </div>
+        </div>
+        <p id="ratingStatus" class="muted"></p>
+      </article>
+
+      <article id="contacts" class="card">
+        <h2 data-i18n="contactsTitle">3) Emergency Contacts</h2>
+        <div class="row">
+          <label for="contactCategoryFilter">Category</label>
+          <select id="contactCategoryFilter">
+            <option value="all">All</option>
+            <option value="medical">Medical</option>
+            <option value="police">Police</option>
+            <option value="fire">Fire</option>
+            <option value="disaster">Disaster</option>
+            <option value="volunteer">Volunteer</option>
+          </select>
+        </div>
+        <ul id="contactList" class="contacts"></ul>
+        <p class="muted">Favorites</p>
+        <ul id="favoriteContactsList" class="contacts"></ul>
+        <p class="muted">Call History (Last 24 Hours)</p>
+        <ul id="callHistoryList" class="contacts"></ul>
+      </article>
+    </section>
+
+    <section id="live-map" class="card">
+      <h2 data-i18n="mapTitle">Real-Time Map / Nearby Services</h2>
+      <p class="muted">Uses OpenStreetMap + Overpass for nearby hospitals, police stations, and fire stations.</p>
+      <div class="map-search">
+        <input id="mapSearchInput" type="text" placeholder="Search place or address..." aria-label="Search location on map" />
+        <button id="mapSearchBtn" type="button" aria-label="Search map location">Search</button>
+      </div>
+      <div id="map" class="mini-map"></div>
+      <p id="mapStatus" class="muted"></p>
+      <p id="safeZoneInfo" class="muted"></p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Community Emergency Radar <span id="alertBadge" class="alert-badge">0 active</span></h2>
+        <p class="muted">Crowd-sourced alerts appear as red pins and notify nearby users.</p>
+        <ul id="crowdAlertsList" class="incident-log"></ul>
+      </article>
+      <article class="card">
+        <h2>AI Risk Assessment</h2>
+        <p id="riskAssessmentText" class="muted">Risk level and recommended actions will appear here.</p>
+        <p id="safetyScoreText" class="muted">Safety Score: --</p>
+        <p id="patternInsightsText" class="muted">Predictive patterns will appear here.</p>
+        <p id="gamificationText" class="muted">Community points: 0</p>
+      </article>
+    </section>
+
+    <section class="card tips">
+      <h2 data-i18n="tipsTitle">AI Safety Tips</h2>
+      <ul>
+        <li>Do not move injured person unnecessarily.</li>
+        <li>Stay calm and wait for trained help.</li>
+        <li>Keep emergency lines open and share exact location.</li>
+      </ul>
+    </section>
+
+    <section class="card follow-up">
+      <h2 data-i18n="followTitle">4) Follow-Up</h2>
+      <p id="followText">After guidance is generated, I will check if the issue is resolved and offer prevention tips.</p>
+      <div class="btn-row">
+        <button id="resolvedBtn" type="button">Marked Resolved</button>
+        <button id="moreHelpBtn" type="button">Need More Help</button>
+      </div>
+    </section>
+
+    <section id="history" class="card admin">
+      <h2 data-i18n="historyTitle">Emergency History / Analytics</h2>
+      <div class="filters">
+        <select id="filterType">
+          <option value="all">All Types</option>
+          <option value="accident">Accident</option>
+          <option value="medical">Medical</option>
+          <option value="lost">Lost</option>
+          <option value="fire">Fire</option>
+          <option value="safety">Safety</option>
+          <option value="missing">Missing</option>
+        </select>
+        <select id="filterUrgency">
+          <option value="all">All Urgency</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <select id="sortBy">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+      <ul id="incidentLog" class="incident-log"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Optional Future Features</h2>
+      <ul class="tips-list">
+        <li>Push notifications across community network devices</li>
+        <li>Save / export guidance as PDF or screenshot</li>
+        <li>Nearby community incidents alert feed</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
